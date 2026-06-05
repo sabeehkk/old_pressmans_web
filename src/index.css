@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* White background - clean and modern */
+    --background: 0 0% 100%;
+    --foreground: 20 14% 20%;
+
+    /* Card surfaces - soft warm white */
+    --card: 30 20% 98%;
+    --card-foreground: 20 14% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 20%;
+
+    /* Dark brown/maroon primary - matching brand */
+    --primary: 15 40% 22%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - warm cream tone */
+    --secondary: 38 30% 92%;
+    --secondary-foreground: 20 14% 20%;
+
+    /* Muted tones - warm grays */
+    --muted: 30 10% 94%;
+    --muted-foreground: 20 10% 45%;
+
+    /* Accent - warm gold/amber for highlights */
+    --accent: 38 50% 65%;
+    --accent-foreground: 15 40% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 90%;
+    --ring: 15 40% 22%;
+
+    --radius: 1.5rem;
+
+    /* Custom food theme colors */
+    --hero-overlay: 0 0% 100%;
+    --btn-gradient-start: 15 40% 22%;
+    --btn-gradient-end: 20 35% 18%;
+    --text-cream: 40 30% 92%;
+    --text-muted-light: 20 10% 55%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 20 14% 20%;
+    --sidebar-primary: 15 40% 22%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 30% 92%;
+    --sidebar-accent-foreground: 20 14% 20%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 15 40% 22%;
+  }
+
+  .dark {
+    --background: 20 14% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 20 12% 14%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 20 12% 14%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 38 50% 65%;
+    --primary-foreground: 20 14% 10%;
+
+    --secondary: 20 10% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 20 10% 18%;
+    --muted-foreground: 20 10% 65%;
+
+    --accent: 15 40% 35%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 20 10% 22%;
+    --input: 20 10% 22%;
+    --ring: 38 50% 65%;
+
+    --sidebar-background: 20 14% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 38 50% 65%;
+    --sidebar-primary-foreground: 20 14% 10%;
+    --sidebar-accent: 20 10% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 20 10% 22%;
+    --sidebar-ring: 38 50% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* Image optimization - prevent layout shifts */
+  img {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+  }
+
+  /* Optimized background images */
+  .bg-image-optimized {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    contain: layout style paint;
+  }
+
+  /* Force GPU acceleration for smooth transforms */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}
+
+@layer components {
+  /* Hero text animation - rain drop effect */
+  .hero-text-animate {
+    animation: rainDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  .hero-text-animate-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .hero-text-animate-delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  .hero-text-animate-delay-3 {
+    animation-delay: 0.4s;
+  }
+
+  /* Slider navigation arrows */
+  .slider-arrow {
+    @apply absolute top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-primary/80 text-primary-foreground flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-primary hover:scale-110 backdrop-blur-sm;
+  }
+
+  .slider-arrow-left {
+    @apply left-6;
+  }
+
+  .slider-arrow-right {
+    @apply right-6;
+  }
+
+  /* Pagination dots */
+  .slider-dot {
+    @apply w-3 h-3 rounded-full bg-foreground/40 transition-all duration-300 cursor-pointer hover:bg-foreground/60;
+  }
+
+  .slider-dot-active {
+    @apply w-8 bg-primary;
+  }
+
+  /* Frost/splash decoration */
+  .frost-decoration {
+    background: linear-gradient(to top, 
+      hsl(0 0% 100% / 0.9) 0%, 
+      hsl(0 0% 100% / 0.5) 40%, 
+      transparent 100%);
+    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 C150,60 300,90 600,60 C900,30 1050,80 1200,40 L1200,120 L0,120 Z' fill='white'/%3E%3C/svg%3E");
+    mask-size: cover;
+    mask-position: bottom;
+  }
+}
+
+@layer utilities {
+  /* Custom text styles */
+  .text-hero-heading {
+    @apply font-display text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight;
+  }
+
+  .text-hero-subheading {
+    @apply font-sans text-base md:text-lg font-light leading-relaxed max-w-md;
+  }
+
+  .text-italic-accent {
+    @apply font-display italic;
+  }
+
+  /* Image performance utilities */
+  .image-smooth-load {
+    @apply transition-opacity duration-500 ease-out;
+  }
+
+  .image-container {
+    @apply relative overflow-hidden;
+    contain: layout style paint;
+  }
+
+  /* Optimized image wrapper with containment */
+  .optimized-image-wrapper {
+    contain: layout style paint;
+    content-visibility: auto;
+  }
+
+  .optimized-image {
+    will-change: opacity;
+    backface-visibility: hidden;
+  }
+
+  /* Background image optimization */
+  .bg-optimized {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    contain: layout style paint;
+  }
+
+  /* Responsive background scaling */
+  .bg-responsive {
+    background-size: cover;
+    background-position: center center;
+  }
+
+  @media (max-width: 768px) {
+    .bg-responsive {
+      background-size: auto 100%;
+    }
+  }
+
+  /* Prevent content layout shift */
+  .aspect-preserve {
+    @apply relative;
+    contain: layout;
+  }
+
+  .aspect-preserve > img {
+    @apply absolute inset-0 w-full h-full object-cover;
+  }
+}
+
+/* Keyframes */
+@keyframes rainDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
